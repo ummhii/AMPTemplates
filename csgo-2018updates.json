@@ -1,0 +1,119 @@
+[
+    {
+        "UpdateStageName": "DepotDownloader Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"[[ -x ddtools/DepotDownloader ]] && exit 0; mkdir -p ddtools && curl -fsSL -o ddtools/dd.zip \\\"https://github.com/SteamRE/DepotDownloader/releases/latest/download/DepotDownloader-linux-x64.zip\\\" && unzip -oq ddtools/dd.zip -d ddtools && chmod +x ddtools/DepotDownloader && rm -f ddtools/dd.zip\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Shared Depot Download (731)",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"ddtools/DepotDownloader -app 740 -depot 731 -manifest 1726760845998127111 -dir csgo2018 </dev/null\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Server Depot Download (740)",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"ddtools/DepotDownloader -app 740 -depot 740 -manifest 9121620377426899826 -dir csgo2018 </dev/null\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Verify Build Version",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"grep -q '^PatchVersion=1.36.2.9' csgo2018/csgo/steam.inf || (echo 'Wrong build downloaded: expected 1.36.2.9' && exit 1)\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Server Preparation",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"chmod +x csgo2018/srcds_run csgo2018/srcds_linux 2>/dev/null; for lib in libgcc_s.so.1 libstdc++.so.6; do if [[ -f csgo2018/bin/$lib ]]; then mv csgo2018/bin/$lib csgo2018/bin/$lib.shipped; fi; done; mkdir -p $HOME/.steam/sdk32 && ln -sf $PWD/csgo2018/bin/steamclient.so $HOME/.steam/sdk32/steamclient.so\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Server.cfg Template File Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://cdn-repo.c7rs.com/AMPTemplates/counter-strike-goserver.cfg",
+        "UpdateSourceArgs": "AMP_server.cfg",
+        "UpdateSourceTarget": "{{$FullRootDir}}csgo2018/csgo",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Server.cfg Template Cleanup",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"sed -i '/sv_talk_enemy_living/d; /sv_talk_enemy_dead/d' csgo2018/csgo/AMP_server.cfg\"",
+        "SkipOnFailure": true
+    },
+    {
+        "UpdateStageName": "Metamod Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"curl -fsSL -o metamod.tar.gz \\\"https://mms.alliedmods.net/mmsdrop/1.11/mmsource-1.11.0-git1103-linux.tar.gz\\\" && echo \\\"Metamod 1.11.0-git1103 downloaded\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Metamod Extract",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "ExtractArchive",
+        "UpdateSourceData": "metamod.tar.gz",
+        "UpdateSourceTarget": "{{$FullRootDir}}csgo2018/csgo",
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "SourceMod Download Directory Creation",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullRootDir}}sm",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "SourceMod Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"curl -fsSL -o sourcemod.tar.gz \\\"https://sm.alliedmods.net/smdrop/1.8/sourcemod-1.8.0-git6041-linux.tar.gz\\\" && echo \\\"SourceMod 1.8.0-git6041 downloaded\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "SourceMod Extract",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "ExtractArchive",
+        "UpdateSourceData": "sourcemod.tar.gz",
+        "UpdateSourceTarget": "{{$FullRootDir}}sm",
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "SourceMod Installation",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd csgo2018 && [ -d csgo/cfg/sourcemod ] && rm -rf sm/cfg/sourcemod >/dev/null 2>&1; [ -d csgo/addons/sourcemod/configs ] && rm -rf sm/addons/sourcemod/configs >/dev/null 2>&1; [ -d csgo/addons/sourcemod/plugins ] && rm -rf sm/addons/sourcemod/plugins >/dev/null 2>&1; \\cp -rf sm/* csgo/ >/dev/null 2>&1; rm -rf sm >/dev/null 2>&1\"",
+        "SkipOnFailure": true
+    },
+    {
+        "UpdateStageName": "Activate Metamod and SourceMod",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "CreateFile",
+        "UpdateSourceData": "\"Plugin\"\n{\n\t\"file\"\t\"../csgo/addons/metamod/bin/server\"\n}",
+        "UpdateSourceArgs": "{{$FullRootDir}}csgo2018/csgo/addons/metamod.vdf",
+        "OverwriteExistingFiles": true
+    }
+]
