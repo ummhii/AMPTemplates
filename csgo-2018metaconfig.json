@@ -1,8 +1,8 @@
 [
     {
-        "ConfigFile": "csgo2018/csgo/cfg/server.cfg",
+        "ConfigFile": "csgo/cfg/server.cfg",
         "AutoMap": true,
         "ConfigType": "template",
-        "ConfigFileTemplate": "csgo2018/csgo/AMP_server.cfg"
+        "ConfigFileTemplate": "csgo/AMP_server.cfg"
     }
 ]

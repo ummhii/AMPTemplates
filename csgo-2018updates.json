@@ -45,7 +45,7 @@
         "UpdateSource": "FetchURL",
         "UpdateSourceData": "https://raw.githubusercontent.com/ummhii/AMPTemplates/main/counter-strike-goserverserver.cfg",
         "UpdateSourceArgs": "AMP_server.cfg",
-        "UpdateSourceTarget": "{{$FullRootDir}}csgo2018/csgo",
+        "UpdateSourceTarget": "{{$FullBaseDir}}csgo",
         "OverwriteExistingFiles": true,
         "SkipOnFailure": false
     },
@@ -105,8 +105,8 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"cd csgo2018 && [ -d csgo/cfg/sourcemod ] && rm -rf sm/cfg/sourcemod >/dev/null 2>&1; [ -d csgo/addons/sourcemod/configs ] && rm -rf sm/addons/sourcemod/configs >/dev/null 2>&1; [ -d csgo/addons/sourcemod/plugins ] && rm -rf sm/addons/sourcemod/plugins >/dev/null 2>&1; \\cp -rf sm/* csgo/ >/dev/null 2>&1; rm -rf sm >/dev/null 2>&1\"",
-        "SkipOnFailure": true
+        "UpdateSourceArgs": "-c \"[ -d csgo2018/csgo/cfg/sourcemod ] && rm -rf sm/cfg/sourcemod; [ -d csgo2018/csgo/addons/sourcemod/configs ] && rm -rf sm/addons/sourcemod/configs; [ -d csgo2018/csgo/addons/sourcemod/plugins ] && rm -rf sm/addons/sourcemod/plugins; \\cp -rf sm/* csgo2018/csgo/; rm -rf sm\"",
+        "SkipOnFailure": false
     },
     {
         "UpdateStageName": "Activate Metamod and SourceMod",
