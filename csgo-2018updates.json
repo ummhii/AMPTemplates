@@ -43,7 +43,7 @@
         "UpdateStageName": "Server.cfg Template File Download",
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "FetchURL",
-        "UpdateSourceData": "https://cdn-repo.c7rs.com/AMPTemplates/counter-strike-goserver.cfg",
+        "UpdateSourceData": "https://raw.githubusercontent.com/ummhii/AMPTemplates/main/counter-strike-goserverserver.cfg",
         "UpdateSourceArgs": "AMP_server.cfg",
         "UpdateSourceTarget": "{{$FullRootDir}}csgo2018/csgo",
         "OverwriteExistingFiles": true,
